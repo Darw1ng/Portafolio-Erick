@@ -18,7 +18,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: 'Node.js / Express', level: 85 },
       { name: 'PostgreSQL', level: 85 },
-      { name: 'Python', level: 70 },
+      { name: 'PHP / MySQL', level: 70 },
       { name: 'Django', level: 65 },
       { name: 'Apex / Salesforce', level: 70 },
     ],
@@ -33,12 +33,23 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Domótica / IoT', level: 55 },
     ],
   },
+  {
+    title: { es: 'Datos e IA', en: 'Data & AI' },
+    items: [
+      { name: 'Desarrollo con agentes de IA', level: 90 },
+      { name: 'LLMs en producción (Claude, Gemini)', level: 85 },
+      { name: 'Python · NumPy', level: 75 },
+      { name: 'Modelos estocásticos y pronóstico', level: 70 },
+      { name: 'Visión por computadora', level: 70 },
+    ],
+  },
 ]
 
 /** Lo que no cabe en una barra pero sí en el oficio. */
 export const alsoWorkWith = [
   'Stripe', 'Sequelize', 'Supabase', 'Railway', 'Vercel', 'Backblaze B2',
-  'Flutter', 'Turborepo', 'Vitest / Jest', 'APIs REST', 'LLMs', 'Unity',
+  'Flutter', 'Turborepo', 'Vitest / Jest', 'APIs REST', 'LLMs', 'Claude API', 'Gemini',
+  'Whisper', 'ONNX Runtime', 'Cloudflare Workers', 'Remotion', 'Unity',
   'Luau / Roblox', 'Expo', 'Docker', 'Git / GitHub',
 ]
 
@@ -62,11 +73,27 @@ export const capabilities: Capability[] = [
     },
   },
   {
-    icon: 'eye',
-    title: { es: 'Visión por computadora e IA', en: 'Computer vision & AI' },
+    icon: 'spark',
+    title: { es: 'Desarrollo con IA', en: 'Building with AI' },
     body: {
-      es: 'Detección y seguimiento de personas en video a 19 fps sobre un solo núcleo, e integración de LLMs dentro de productos que ya están en uso.',
-      en: 'People detection and tracking on video at 19 fps on a single core, plus LLM integration inside products already in use.',
+      es: 'IA dentro del producto: Kiura acompaña pacientes con Gemini y reglas clínicas que no esperan al modelo; ELKON Express entiende fotos, notas de voz y texto libre con Whisper y Claude. Y en la forma de construir: agentes de código todos los días, siempre con pruebas automáticas y revisión detrás.',
+      en: 'AI inside the product: Kiura follows up with patients using Gemini plus clinical rules that never wait on the model; ELKON Express understands photos, voice notes and free text with Whisper and Claude. And in how I build: coding agents every day, always backed by automated tests and review.',
+    },
+  },
+  {
+    icon: 'chart',
+    title: { es: 'Ciencia de datos', en: 'Data science' },
+    body: {
+      es: 'Maestría en curso y modelos que ya se usan: un predictor estocástico de lluvia con asimilación EnKF, pronóstico de demanda por día de la semana y quincena, y planos de hospital que se trazan solos por procesamiento de imagen.',
+      en: 'An MSc in progress and models already in use: a stochastic rain predictor with EnKF assimilation, demand forecasting by weekday and payday, and hospital floor plans traced automatically through image processing.',
+    },
+  },
+  {
+    icon: 'eye',
+    title: { es: 'Visión por computadora', en: 'Computer vision' },
+    body: {
+      es: 'Detección y seguimiento de personas en video a 19 fps sobre un solo núcleo, pensado para ir a bordo de un camión sin guardar nada biométrico.',
+      en: 'People detection and tracking on video at 19 fps on a single core, built to ride on board a bus without storing anything biometric.',
     },
   },
   {

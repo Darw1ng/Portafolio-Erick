@@ -1,5 +1,5 @@
 import { useLang } from '../i18n/lang'
-import { about, stats } from '../data/timeline'
+import { about, positions, stats } from '../data/timeline'
 import { Reveal } from './primitives'
 
 export function About() {
@@ -48,6 +48,30 @@ export function About() {
               </div>
             </div>
           </Reveal>
+        </div>
+
+        <Reveal>
+          <h3 className="positions__title">{t({ es: 'Puestos actuales', en: 'Current positions' })}</h3>
+        </Reveal>
+        <div className="positions">
+          {positions.map((p, i) => (
+            <Reveal key={p.org} delay={i * 70}>
+              <article className="position">
+                <div className="position__logo">
+                  {p.logo ? <img src={p.logo} alt={p.org} loading="lazy"/> : <span>{p.org}</span>}
+                </div>
+                <p className="position__period">● {t(p.period)}</p>
+                <h4 className="position__role">{t(p.title)}</h4>
+                <p className="position__org">{p.org}</p>
+                <p className="position__body">{t(p.body)}</p>
+                {p.url && (
+                  <a className="position__link" href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.url.replace(/^https?:\/\/(www\.)?/, '')} ↗
+                  </a>
+                )}
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

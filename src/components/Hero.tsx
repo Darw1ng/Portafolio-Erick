@@ -18,12 +18,12 @@ export function Hero() {
         <p className="hero__role">
           {t({ es: 'Desarrollador ', en: '' })}
           <b>Full Stack</b>
-          {t({ es: ' · Ing. en Sistemas Computacionales', en: ' Developer · Computer Systems Engineer' })}
+          {t({ es: ' · IA y Ciencia de Datos · Ing. en Sistemas', en: ' Developer · AI & Data Science · Systems Engineer' })}
         </p>
         <p className="hero__desc">
           {t({
-            es: 'Construyo productos completos —frontend, backend, base de datos e infraestructura— y los llevo hasta producción con usuarios y pagos reales. También donde el software toca el mundo físico: rastreo, visión por computadora y fierro.',
-            en: 'I build complete products —frontend, backend, database and infrastructure— and take them to production with real users and real payments. Also where software meets the physical world: tracking, computer vision and hardware.',
+            es: 'Socio en SitiRT y Enlazamed, líder técnico en ELKON IO y full stack en Petworld. Construyo productos completos —frontend, backend, base de datos e infraestructura— y los llevo a producción con usuarios y pagos reales, con IA dentro del producto y en la forma de construirlo.',
+            en: 'Partner at SitiRT and Enlazamed, tech lead at ELKON IO and full stack at Petworld. I build complete products —frontend, backend, database and infrastructure— and take them to production with real users and real payments, with AI inside the product and in how I build it.',
           })}
         </p>
         <div className="hero__cta">

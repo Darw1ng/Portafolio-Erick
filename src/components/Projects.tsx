@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useLang } from '../i18n/lang'
-import { categories, projects, type Category, type Project } from '../data/projects'
+import { categories, orgFilters, orgs, projects, type Category, type Project } from '../data/projects'
 import { Icon, Reveal, useModalBehavior } from './primitives'
 
 const CAT_TONE: Record<Category, string> = {
@@ -10,6 +10,19 @@ const CAT_TONE: Record<Category, string> = {
   ia: '#a78bfa',
   web: '#fbbf24',
   hardware: '#fb923c',
+}
+
+/** Placa con el logo de la empresa dueña del proyecto (o el nombre del evento). */
+function OrgPlate({ project, size = 'sm' }: { project: Project; size?: 'sm' | 'lg' }) {
+  const org = orgs[project.org]
+  const label = project.orgLabel ?? org.name
+  return (
+    <span className={`org-plate org-plate--${size} org-plate--${project.org}`} title={label}>
+      {org.logo && !project.orgLabel
+        ? <img src={org.logo} alt={label} loading="lazy"/>
+        : <span className="org-plate__text">{label}</span>}
+    </span>
+  )
 }
 
 /** Portada generada cuando el proyecto no tiene captura: patrón técnico + iniciales. */
@@ -46,10 +59,12 @@ function Card({ project, onOpen }: { project: Project; onOpen: () => void }) {
           <span className="card__year">{project.year}</span>
         </div>
         {project.image ? <img src={project.image} alt={project.title} loading="lazy"/> : <CardArt project={project}/>}
+        <OrgPlate project={project}/>
         {project.scene && <span className="card__scene-tag">● {t({ es: 'ESCENA 3D EN EL LABORATORIO', en: '3D SCENE IN THE LAB' })}</span>}
       </div>
       <div className="card__body">
         <h3 className="card__title">{project.title}</h3>
+        <p className="card__role"><span>{t({ es: 'MI PAPEL', en: 'MY ROLE' })}</span> {t(project.role.label)}</p>
         <p className="card__summary">{t(project.summary)}</p>
         <div className="card__tech">
           {project.tech.slice(0, 3).map((tech) => <span className="chip" key={tech}>{tech}</span>)}
@@ -84,6 +99,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <span className={`status status--${project.status}`}>{project.status}</span>
             <span className="card__year">{project.year}</span>
           </div>
+          <div className="modal__org">
+            <OrgPlate project={project} size="lg"/>
+            <div className="modal__org-text">
+              <span className="modal__org-label">
+                {project.org === 'competencia' || project.org === 'independiente'
+                  ? t(orgs[project.org].myRole)
+                  : `${t({ es: 'Proyecto de', en: 'Project by' })} ${orgs[project.org].name} · ${t({ es: 'mi puesto', en: 'my position' })}: ${t(orgs[project.org].myRole)}`}
+              </span>
+              <span className="modal__org-role"><b>{t(project.role.label)}</b> — {t(project.role.detail)}</span>
+            </div>
+            {orgs[project.org].url && (
+              <a className="btn btn--sm" href={orgs[project.org].url} target="_blank" rel="noopener noreferrer">
+                {orgs[project.org].url!.replace(/^https?:\/\/(www\.)?/, '')} <Icon name="external" size={13}/>
+              </a>
+            )}
+          </div>
           <p className="modal__desc">{t(project.description)}</p>
           {project.highlights && (
             <ul className="modal__hl">
@@ -116,11 +147,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 export function Projects() {
   const { t } = useLang()
   const [filter, setFilter] = useState<Category | 'all'>('all')
+  const [orgFilter, setOrgFilter] = useState('all')
   const [open, setOpen] = useState<Project | null>(null)
 
   const shown = useMemo(
-    () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
-    [filter],
+    () => {
+      const match = orgFilters.find((o) => o.id === orgFilter)?.match ?? []
+      return projects.filter((p) =>
+        (filter === 'all' || p.category === filter) && (!match.length || match.includes(p.org)))
+    },
+    [filter, orgFilter],
   )
 
   return (
@@ -132,15 +168,24 @@ export function Projects() {
             <h2 className="section-title">{t({ es: 'Lo que he construido', en: 'What I have built' })}</h2>
             <p className="section-sub">
               {t({
-                es: 'Productos en producción, prototipos que se enseñan a clientes y laboratorios que todavía huelen a cable. Toca cualquiera para el detalle.',
-                en: 'Products in production, prototypes shown to clients, and labs that still smell like cable. Tap any of them for the detail.',
+                es: 'Cada tarjeta dice de qué empresa es y qué hice yo: si lo construí completo o solo una parte. Productos en producción, prototipos para clientes y laboratorios que todavía huelen a cable.',
+                en: 'Every card says which company it belongs to and what I did: whether I built all of it or just a part. Products in production, client prototypes and labs that still smell like cable.',
               })}
             </p>
           </div>
         </Reveal>
 
         <Reveal>
-          <div className="filters">
+          <div className="filters filters--org" role="group" aria-label={t({ es: 'Empresa', en: 'Company' })}>
+            <span className="filters__label">{t({ es: 'EMPRESA', en: 'COMPANY' })}</span>
+            {orgFilters.map((o) => (
+              <button key={o.id} className={`filter ${orgFilter === o.id ? 'is-on' : ''}`} onClick={() => setOrgFilter(o.id)}>
+                {t(o.label)}
+              </button>
+            ))}
+          </div>
+          <div className="filters" role="group" aria-label={t({ es: 'Tipo', en: 'Type' })}>
+            <span className="filters__label">{t({ es: 'TIPO', en: 'TYPE' })}</span>
             {categories.map((c) => (
               <button
                 key={c.id}
@@ -153,6 +198,9 @@ export function Projects() {
           </div>
         </Reveal>
 
+        {shown.length === 0 && (
+          <p className="section-sub">{t({ es: 'No hay proyectos con esa combinación.', en: 'No projects match that combination.' })}</p>
+        )}
         <div className="grid">
           {shown.map((p, i) => (
             <Reveal key={p.id} delay={Math.min(i, 6) * 60}>

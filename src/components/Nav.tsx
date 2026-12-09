@@ -6,6 +6,7 @@ const LINKS: { id: string; label: L }[] = [
   { id: 'capacidades', label: { es: 'Capacidades', en: 'Skills' } },
   { id: 'laboratorio', label: { es: 'Laboratorio 3D', en: '3D Lab' } },
   { id: 'proyectos', label: { es: 'Proyectos', en: 'Work' } },
+  { id: 'logros', label: { es: 'Logros', en: 'Achievements' } },
   { id: 'arcade', label: { es: 'Por gusto', en: 'For fun' } },
   { id: 'trayectoria', label: { es: 'Trayectoria', en: 'Path' } },
 ]

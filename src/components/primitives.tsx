@@ -102,6 +102,12 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
       return <svg {...common}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
     case 'chip':
       return <svg {...common}><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 10h3M4 14h3M17 10h3M17 14h3M10 4v3M14 4v3M10 17v3M14 17v3"/></svg>
+    case 'spark':
+      return <svg {...common}><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m12 8 1.6 2.4L16 12l-2.4 1.6L12 16l-1.6-2.4L8 12l2.4-1.6L12 8Z"/><path d="m5.6 5.6 1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" opacity=".45"/></svg>
+    case 'chart':
+      return <svg {...common}><path d="M3.5 20.5h17"/><path d="M6 16.5 10 11l3.5 3 5.5-7.5"/><circle cx="10" cy="11" r="1.2"/><circle cx="13.5" cy="14" r="1.2"/><circle cx="19" cy="6.5" r="1.2"/></svg>
+    case 'trophy':
+      return <svg {...common}><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/></svg>
     case 'arrow':
       return <svg {...common}><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
     case 'external':

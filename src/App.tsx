@@ -7,6 +7,7 @@ import { Capabilities } from './components/Capabilities'
 import { Lab } from './components/Lab'
 import { Projects } from './components/Projects'
 import { Arcade } from './components/Arcade'
+import { Achievements } from './components/Achievements'
 import { Contact, Experience } from './components/Experience'
 
 export function App() {
@@ -31,6 +32,7 @@ export function App() {
         <Capabilities/>
         <Lab/>
         <Projects/>
+        <Achievements/>
         <Arcade/>
         <Experience/>
         <Contact/>

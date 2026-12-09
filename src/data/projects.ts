@@ -4,12 +4,51 @@ export type Status = 'LIVE' | 'WIP' | 'LAB'
 export type Category = 'producto' | 'salud' | 'rastreo' | 'ia' | 'web' | 'hardware'
 export type SceneId = 'wristband' | 'vision' | 'rig'
 
+export type OrgId = 'sitirt' | 'elkon' | 'elkonio' | 'enlazamed' | 'petworld' | 'competencia' | 'independiente'
+
+export type Org = {
+  name: string
+  /** logo claro (el sitio es oscuro); sin logo se pinta el nombre */
+  logo?: string
+  url?: string
+  /** mi puesto en esa empresa, para el bloque de la ficha */
+  myRole: L
+}
+
+export const orgs: Record<OrgId, Org> = {
+  sitirt: { name: 'SitiRT', logo: '/img/logos/sitirt.svg', url: 'https://sitirt.mx', myRole: { es: 'Socio', en: 'Partner' } },
+  elkon: { name: 'ELKON', logo: '/img/logos/elkon.png', url: 'https://elkon.com.mx', myRole: { es: 'Líder técnico de ELKON IO', en: 'Tech Lead at ELKON IO' } },
+  elkonio: { name: 'ELKON IO', logo: '/img/logos/elkon-io.png', url: 'https://elkon.com.mx', myRole: { es: 'Líder técnico', en: 'Tech Lead' } },
+  enlazamed: { name: 'Enlazamed', logo: '/img/logos/enlazamed.png', url: 'https://enlazamed.com', myRole: { es: 'Socio', en: 'Partner' } },
+  petworld: { name: 'Petworld', logo: '/img/logos/petworld.png', url: 'https://www.petworldapp.com', myRole: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' } },
+  competencia: { name: 'Competencia', myRole: { es: 'Participante', en: 'Contestant' } },
+  independiente: { name: 'Independiente', myRole: { es: 'Por mi cuenta', en: 'On my own' } },
+}
+
+/** Filtro por empresa: ELKON y ELKON IO van juntos. */
+export const orgFilters: { id: string; label: L; match: OrgId[] }[] = [
+  { id: 'all', label: { es: 'Todas', en: 'All' }, match: [] },
+  { id: 'sitirt', label: { es: 'SitiRT', en: 'SitiRT' }, match: ['sitirt'] },
+  { id: 'elkon', label: { es: 'ELKON', en: 'ELKON' }, match: ['elkon', 'elkonio'] },
+  { id: 'enlazamed', label: { es: 'Enlazamed', en: 'Enlazamed' }, match: ['enlazamed'] },
+  { id: 'petworld', label: { es: 'Petworld', en: 'Petworld' }, match: ['petworld'] },
+  { id: 'competencia', label: { es: 'Competencias', en: 'Competitions' }, match: ['competencia'] },
+  { id: 'independiente', label: { es: 'Propios y freelance', en: 'Own & freelance' }, match: ['independiente'] },
+]
+
+/** Qué hice yo: la etiqueta va en la tarjeta y el detalle en la ficha. */
+export type Role = { label: L; detail: L }
+
 export type Project = {
   id: string
   title: string
   year: string
   status: Status
   category: Category
+  org: OrgId
+  /** nombre del evento o cliente que va en la placa en vez del de la empresa */
+  orgLabel?: string
+  role: Role
   tech: string[]
   summary: L
   description: L
@@ -33,6 +72,8 @@ export const categories: { id: Category | 'all'; label: L }[] = [
 export const projects: Project[] = [
   {
     id: 'petworld',
+    org: 'petworld',
+    role: { label: { es: 'Stack completo', en: 'Full stack' }, detail: { es: 'Arquitectura, frontend, backend, base de datos, pagos, infraestructura y las apps móviles. Lo de negocio lo define la dirección; lo técnico lo decido y lo construyo yo.', en: 'Architecture, frontend, backend, database, payments, infrastructure and the mobile apps. Management defines the business side; I decide and build the technical side.' } },
     title: 'Petworld',
     year: '2026 — hoy',
     status: 'LIVE',
@@ -52,11 +93,13 @@ export const projects: Project[] = [
     highlights: [
       { es: 'Migraciones SQL versionadas y más de 2,900 pruebas automatizadas en el backend.', en: 'Versioned SQL migrations and 2,900+ automated backend tests.' },
       { es: 'Refactor completo del frontend a TypeScript estricto.', en: 'Full frontend refactor to strict TypeScript.' },
-      { es: 'App móvil en Flutter camino a Play Store, con 371 pruebas en verde.', en: 'Flutter mobile app heading to the Play Store, with 371 green tests.' },
+      { es: 'App móvil en Flutter publicada en Google Play y en App Store.', en: 'Flutter mobile app published on Google Play and the App Store.' },
     ],
   },
   {
     id: 'pulso',
+    org: 'sitirt',
+    role: { label: { es: 'Frontend', en: 'Frontend' }, detail: { es: 'Producto de equipo: llevo todo el carril de React —pantallas, módulos por especialidad, visor 3D y pruebas—. El backend en Django lo lleva otro integrante.', en: 'A team product: I own the whole React track —screens, specialty modules, 3D viewer and tests—. Another team member owns the Django backend.' } },
     title: 'Pulso',
     year: '2025 — hoy',
     status: 'LIVE',
@@ -81,6 +124,8 @@ export const projects: Project[] = [
   },
   {
     id: 'pem',
+    org: 'independiente',
+    role: { label: { es: 'Todo el prototipo', en: 'Whole prototype' }, detail: { es: 'Diseño, gemelo 3D, motor de simulación y despliegue.', en: 'Design, 3D twin, simulation engine and deployment.' } },
     title: 'PEM · Protección de recién nacidos',
     year: '2026',
     status: 'WIP',
@@ -106,6 +151,8 @@ export const projects: Project[] = [
   },
   {
     id: 'conteo',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el laboratorio', en: 'Whole lab' }, detail: { es: 'Modelo de detección, seguimiento, pruebas y medición de rendimiento en hardware de bajo consumo.', en: 'Detection model, tracking, tests and performance measurement on low-power hardware.' } },
     title: 'Conteo de pasajeros por cámara',
     year: '2026',
     status: 'LAB',
@@ -129,6 +176,8 @@ export const projects: Project[] = [
   },
   {
     id: 'rig',
+    org: 'independiente',
+    role: { label: { es: 'Manos en el equipo', en: 'Hands-on' }, detail: { es: 'Ensamble, diagnóstico, cableado y configuración.', en: 'Assembly, troubleshooting, cabling and configuration.' } },
     title: 'Ensamble, redes y domótica',
     year: '2017 — hoy',
     status: 'LIVE',
@@ -152,6 +201,8 @@ export const projects: Project[] = [
   },
   {
     id: 'anatomia',
+    org: 'sitirt',
+    role: { label: { es: 'Frontend 3D', en: '3D frontend' }, detail: { es: 'El visor completo —modelos, interacción y textos clínicos en palabras llanas— dentro del carril de React de Pulso.', en: 'The whole viewer —models, interaction and plain-language clinical texts— inside Pulso’s React track.' } },
     title: 'Pulso · Anatomía 3D',
     year: '2026',
     status: 'LIVE',
@@ -170,6 +221,8 @@ export const projects: Project[] = [
   },
   {
     id: 'enlazamed',
+    org: 'enlazamed',
+    role: { label: { es: 'Toda la plataforma', en: 'Whole platform' }, detail: { es: 'Arquitectura, servidor, motor de ubicación, panel web, app de iPhone, seguridad de los equipos en campo e instalación.', en: 'Architecture, server, positioning engine, web panel, iPhone app, field-device security and installation.' } },
     title: 'Enlazamed · Rastreo de equipo médico',
     year: '2026',
     status: 'LIVE',
@@ -191,12 +244,32 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'enlazamed-web',
+    title: "Enlazamed · Sitio y material comercial",
+    year: '2026',
+    status: 'LIVE',
+    category: 'web',
+    org: 'enlazamed',
+    role: { label: { es: "Diseño y desarrollo", en: "Design & development" }, detail: { es: "Diseño y desarrollo del sitio, con los textos revisados por los socios, y el video que recorre la plataforma para un cliente: guion, grabación automatizada y edición.", en: "Site design and development, with copy reviewed by the partners, and the platform walkthrough video for a client: script, automated recording and editing." } },
+    tech: ["HTML", "CSS", "JavaScript", "Three.js", "PHP", "Remotion"],
+    link: 'https://enlazamed.com',
+    summary: { es: "El sitio de la empresa con un hospital en 3D, y un video que recorre la plataforma real para los directivos de un cliente.", en: "The company site with a 3D hospital, and a video walking through the real platform for a client’s executives." },
+    description: { es: "Rediseño de enlazamed.com: maqueta 3D de un hospital en la portada, carrusel 3D de los equipos, aplicaciones por área y formulario de contacto. Aparte, un video de poco más de dos minutos que recorre el panel real —tablero, mapa, unidades con 4G, hospital en 3D, inventario y alertas— para presentarlo a los directivos de un distribuidor de equipo médico.", en: "Redesign of enlazamed.com: a 3D hospital model on the cover, a 3D device carousel, applications by area and a contact form. Separately, a video of just over two minutes walking through the real panel —dashboard, map, 4G units, 3D hospital, inventory and alerts— to present it to the executives of a medical equipment distributor." },
+    highlights: [
+      { es: "Sin cifras inventadas: el sitio dice lo que la empresa ya hace.", en: "No made-up figures: the site says what the company already does." },
+      { es: "El video se graba solo desde el navegador y cada toma va sincronizada con la narración: se regraba cuando cambia el producto.", en: "The video records itself from the browser and every shot is synced to the narration: it can be re-recorded when the product changes." },
+    ],
+  },
+  {
     id: 'apa',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el sistema', en: 'Whole system' }, detail: { es: 'Receptor de las dashcams, backend, base de datos, panel del dueño, apps y despliegue en el servidor del cliente.', en: 'Dashcam receiver, backend, database, owner panel, apps and deployment on the client’s server.' } },
     title: 'APA · Autobuses Palotal',
     year: '2026',
     status: 'WIP',
     category: 'rastreo',
     tech: ['Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'PostGIS', 'RLS', 'React', 'Flutter', 'JT/T 808', 'GT06'],
+    image: '/img/vistas/rastreo-autobuses.jpg',
     summary: {
       es: 'Rastreo en vivo del transporte urbano de Córdoba, Veracruz: el pasajero ve cuándo llega su camión y el dueño dónde va cada unidad.',
       en: 'Live tracking for urban transit in Córdoba, Veracruz: riders see when their bus arrives and the owner sees where every unit is.',
@@ -213,6 +286,8 @@ export const projects: Project[] = [
   },
   {
     id: 'hub',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Lo diseñé y lo construí: servidor, web instalable, app Android y agente de Windows. También lo opero día a día.', en: 'I designed and built it: server, installable web app, Android app and Windows agent. I also run it day to day.' } },
     title: 'Hub de operación de clientes',
     year: '2026',
     status: 'LIVE',
@@ -234,11 +309,14 @@ export const projects: Project[] = [
   },
   {
     id: 'pos',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Del levantamiento en tienda al instalador: servidor local, cajas, báscula y etiquetas, banco de fallas y actualizaciones firmadas.', en: 'From the in-store survey to the installer: local server, registers, scale and labels, fault bench and signed updates.' } },
     title: 'Punto de venta para abarrotes',
     year: '2026',
     status: 'WIP',
     category: 'producto',
     tech: ['Electron', 'Express', 'SQLite (WASM)', 'JavaScript', 'Web Serial', 'Ed25519', 'NSIS'],
+    image: '/img/vistas/pos-abarrotes.jpg',
     summary: {
       es: 'POS de escritorio con cajas en red, báscula, etiquetas con código de barras y actualizaciones firmadas.',
       en: 'Desktop POS with networked registers, scale, barcode labels and signed updates.',
@@ -255,11 +333,14 @@ export const projects: Project[] = [
   },
   {
     id: 'abonos',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Análisis con el negocio, backend, web del cobrador, sincronización entre sucursales y el importador de sus Excel.', en: 'Analysis with the business, backend, collector web app, branch sync and the importer for their spreadsheets.' } },
     title: 'Abonos · Venta a crédito y cobranza',
     year: '2026',
     status: 'WIP',
     category: 'producto',
     tech: ['Express', 'SQLite', 'React', 'TypeScript', 'Tailwind', 'PWA', 'Cloudflare Workers'],
+    image: '/img/vistas/abonos.jpg',
     summary: {
       es: 'Venta en abonos y cobranza en ruta para una mueblería, pensado para funcionar sin señal.',
       en: 'Installment sales and route collection for a furniture store, built to work without signal.',
@@ -276,11 +357,14 @@ export const projects: Project[] = [
   },
   {
     id: 'gym',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Servidor, panel, controladores de terminales biométricas, instalador y conexión con el Hub.', en: 'Server, panel, biometric terminal drivers, installer and Hub connection.' } },
     title: 'Gestión de gimnasios',
     year: '2026',
     status: 'WIP',
     category: 'producto',
     tech: ['Express', 'SQLite', 'React', 'Vite', 'C#', 'WebView2', 'Cloudflare', 'Google Wallet'],
+    image: '/img/vistas/gimnasio.jpg',
     summary: {
       es: 'Socios, cobros, clases, alberca, inventario y control de acceso biométrico para un gimnasio con sucursales.',
       en: 'Members, billing, classes, pool, inventory and biometric access control for a multi-branch gym.',
@@ -296,10 +380,131 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'elkon',
-    title: 'ELKON Express · Bot de WhatsApp',
+    id: 'yoatiendo',
+    title: "Yo Atiendo · POS para restaurantes",
     year: '2026',
     status: 'WIP',
+    category: 'producto',
+    org: 'sitirt',
+    role: { label: { es: "Todo el proyecto", en: "Whole project" }, detail: { es: "Diseño, servidor de caja, comandera, pantalla de cocina, app Android para tabletas, inventario por receta y conexión con el Hub.", en: "Design, register server, order taking, kitchen screen, Android tablet app, recipe-based inventory and Hub connection." } },
+    tech: ["Electron", "Express", "SQLite", "JavaScript", "Flutter", "SSE"],
+    summary: { es: "Punto de venta para restaurantes: mesas, comandas a cocina, cobro y tabletas para los meseros, todo local y ligero.", en: "Point of sale for restaurants: tables, kitchen tickets, checkout and tablets for waiters, all local and lightweight." },
+    description: { es: "Sistema de restaurante que corre en la PC de caja y en la red local: plano de mesas, pedidos que llegan a la pantalla de cocina, cobro con promociones, recetas con costo, compras, mermas y proveedores, reportes y bitácora. Los meseros trabajan desde tabletas con una app Android que se enlaza por QR, y el dueño ve su venta con Yo Controlo.", en: "A restaurant system running on the register PC and the local network: table map, orders reaching the kitchen screen, checkout with promotions, costed recipes, purchasing, waste and suppliers, reports and audit log. Waiters work from tablets with an Android app paired by QR code, and the owner follows sales with Yo Controlo." },
+    highlights: [
+      { es: "Cada platillo descuenta sus insumos —hasta el aceite— y avisa en cocina antes de que algo se acabe.", en: "Every dish deducts its ingredients —down to the cooking oil— and warns the kitchen before something runs out." },
+      { es: "Cocina y meseros en vivo por SSE, con reconexión que pone las pantallas al día solas.", en: "Kitchen and waiters live over SSE, with reconnection that brings every screen up to date on its own." },
+      { es: "Actualizaciones firmadas y soporte a través del Hub de la empresa.", en: "Signed updates and support through the company Hub." },
+    ],
+  },
+  {
+    id: 'onvif',
+    title: "Pantalla ONVIF",
+    year: '2026',
+    status: 'LIVE',
+    category: 'hardware',
+    org: 'sitirt',
+    role: { label: { es: "Todo el proyecto", en: "Whole project" }, detail: { es: "Protocolo ONVIF, captura y transmisión, censura de ventanas, panel, instalador y pruebas con un grabador real.", en: "ONVIF protocol, capture and streaming, window redaction, panel, installer and tests against a real recorder." } },
+    tech: ["Node.js", "ONVIF / SOAP", "RTSP", "FFmpeg", "MediaMTX", "PowerShell"],
+    image: '/img/vistas/pantalla-onvif.jpg',
+    summary: { es: "Convierte la pantalla de una PC con Windows en una cámara IP que el grabador del negocio agrega como una más.", en: "Turns a Windows PC screen into an IP camera that the business recorder adds like any other." },
+    description: { es: "Software que publica el escritorio de una PC como cámara IP: el grabador de video del negocio la descubre por ONVIF y la graba junto a las cámaras físicas, así lo que pasó en la pantalla de caja queda en el mismo historial. Se instala como proceso oculto con su panel de configuración local.", en: "Software that publishes a PC desktop as an IP camera: the business video recorder discovers it over ONVIF and records it next to the physical cameras, so what happened on the register screen stays in the same history. It installs as a hidden process with a local settings panel." },
+    highlights: [
+      { es: "Latencia medida de ~229 ms a 15 fps y cerca de 1 % de CPU mientras alguien la ve; 0 % en reposo.", en: "Measured latency of ~229 ms at 15 fps and about 1% CPU while someone is watching; 0% when idle." },
+      { es: "Censura de ventanas sensibles: banca, nómina y contraseñas salen tapadas en el video.", en: "Sensitive window redaction: banking, payroll and passwords are blacked out in the video." },
+      { es: "Probado contra un grabador Hikvision real: cada paso SOAP bajó de 6 s a 44 ms al cerrar bien la conexión.", en: "Tested against a real Hikvision recorder: each SOAP step went from 6 s to 44 ms by closing the connection properly." },
+    ],
+  },
+  {
+    id: 'opina',
+    title: "Opina · Encuestas en tablet",
+    year: '2026',
+    status: 'LIVE',
+    category: 'producto',
+    org: 'sitirt',
+    role: { label: { es: "Todo el proyecto", en: "Whole project" }, detail: { es: "Tablet en modo kiosco, panel del dueño, roles por sucursal, avisos e instalador de Windows.", en: "Kiosk-mode tablet, owner panel, per-branch roles, alerts and Windows installer." } },
+    tech: ["React", "Vite", "Express", "SQLite", "PWA", "Telegram", "Inno Setup"],
+    image: '/img/vistas/encuestas.jpg',
+    summary: { es: "El comensal califica al terminar y el dueño ve el desempeño de cada mesero y sucursal.", en: "Diners rate their visit when they finish and the owner sees how each waiter and branch performs." },
+    description: { es: "Encuesta en una tablet bloqueada para restaurantes y un panel para el dueño con calificaciones de comida, servicio, limpieza y tiempo de espera, comentarios y desempeño de meseros. La encuesta se edita desde el panel, hay roles de dueño y gerente por sucursal, y las opiniones malas le llegan al dueño al momento.", en: "A locked tablet survey for restaurants and an owner panel with ratings for food, service, cleanliness and wait time, comments and waiter performance. The survey is edited from the panel, there are owner and manager roles per branch, and bad reviews reach the owner right away." },
+    highlights: [
+      { es: "Las preguntas nunca se borran, se archivan: la historia de calificaciones siempre cuadra.", en: "Questions are never deleted, only archived: the rating history always adds up." },
+      { es: "Una sola app para todas las tablets: cada una se enlaza al panel de su negocio con un código.", en: "One app for every tablet: each one pairs with its business panel using a code." },
+    ],
+  },
+  {
+    id: 'rierijo',
+    title: "Rierijo · POS para terminal",
+    year: '2026',
+    status: 'LIVE',
+    category: 'producto',
+    org: 'sitirt',
+    role: { label: { es: "Rediseño + conexión al Hub", en: "Redesign + Hub connection" }, detail: { es: "El producto base es de otro integrante del equipo. Yo rediseñé el panel web del dueño y el POS —navegación, tutoriales por pantalla, ayuda y soporte— y lo conecté al Hub: alta automática, latido, tickets y aviso de versión nueva.", en: "The base product belongs to another team member. I redesigned the owner web panel and the POS —navigation, per-screen tutorials, help and support— and connected it to the Hub: self-enrollment, heartbeat, tickets and new-version notices." } },
+    tech: ["React", "TypeScript", "Vite", "Node.js", "PostgreSQL", "Electron", "Android"],
+    summary: { es: "Punto de venta para terminales Android y PC, con panel web para el dueño.", en: "Point of sale for Android terminals and PCs, with a web panel for the owner." },
+    description: { es: "POS para terminales tipo SUNMI y para PC, con un panel web donde el dueño ve ventas, productos y sucursales. Monorepo con API, POS, panel y app de escritorio sobre un núcleo compartido.", en: "POS for SUNMI-style terminals and PCs, with a web panel where the owner sees sales, products and branches. A monorepo with API, POS, panel and desktop app on a shared core." },
+    highlights: [
+      { es: "La conexión con el Hub vive como lógica pura en el núcleo compartido, con 23 pruebas propias.", en: "The Hub connection lives as pure logic in the shared core, with 23 tests of its own." },
+      { es: "El rediseño entró sin tocar la API ni el esquema local: lo que ya estaba instalado siguió funcionando.", en: "The redesign landed without touching the API or the local schema: what was already installed kept working." },
+    ],
+  },
+  {
+    id: 'appstore',
+    title: "Apps de iPhone en App Store",
+    year: '2026',
+    status: 'LIVE',
+    category: 'producto',
+    org: 'sitirt',
+    role: { label: { es: "Publicación en App Store", en: "App Store publishing" }, detail: { es: "Las apps las construyeron otros integrantes del equipo; yo armé la firma y la compilación en la nube, la ficha de la tienda, la privacidad y el envío a revisión, sin compartir las llaves de la cuenta.", en: "Other team members built the apps; I set up signing and cloud builds, the store listing, privacy and review submission, without sharing the account keys." } },
+    tech: ["Xcode", "GitHub Actions", "App Store Connect API", "Codemagic", "WKWebView", "Capacitor"],
+    image: '/img/vistas/toca-disco.jpg',
+    summary: { es: "Toca Disco y APA Servicio Plus ya están a la venta en App Store; Yo Controlo va en camino.", en: "Toca Disco and APA Servicio Plus are live on the App Store; Yo Controlo is on its way." },
+    description: { es: "Llevé productos del equipo a la tienda de Apple: Toca Disco, la rocola digital para bares; APA Servicio Plus, el transporte para estudiantes; y Yo Controlo, el panel del dueño de restaurante. Cada uno con compilación firmada en la nube, capturas con diseño de marca, ficha completa y respuestas a la revisión.", en: "I took team products to Apple’s store: Toca Disco, the digital jukebox for bars; APA Servicio Plus, student transportation; and Yo Controlo, the restaurant owner panel. Each with a cloud-signed build, branded screenshots, a complete listing and answers to App Review." },
+    highlights: [
+      { es: "Los secretos de firma viven solo en un fork propio: quien mantiene el código nunca toca la llave de la cuenta.", en: "Signing secrets live only in a separate fork: whoever maintains the code never touches the account key." },
+      { es: "Fichas llenadas por la API de App Store Connect: textos, clasificación, precio y disponibilidad.", en: "Listings filled through the App Store Connect API: copy, age rating, price and availability." },
+    ],
+  },
+  {
+    id: 'elkon-obra',
+    title: "Plataforma de obra · ELKON",
+    year: '2026 — hoy',
+    status: 'LIVE',
+    category: 'producto',
+    org: 'elkon',
+    role: { label: { es: "Todo el proyecto", en: "Whole project" }, detail: { es: "Levantamiento con cada área, diseño, frontend, API, base de datos, despliegue y guías de capacitación.", en: "Requirements with every department, design, frontend, API, database, deployment and training guides." } },
+    tech: ["JavaScript", "PHP 8", "MySQL", "PWA", "Service Worker", "SharePoint"],
+    summary: { es: "El control de obra de un contratista eléctrico, que vivía en Excel, convertido en la plataforma que usan a diario todas sus áreas.", en: "An electrical contractor’s construction control, which lived in Excel, turned into the platform every department uses daily." },
+    description: { es: "Plataforma web para ELKON, contratista eléctrico de Boca del Río: preventa y propuesta, explosión de insumos, requisiciones y órdenes de compra, control presupuestal con semáforo, bitácora y supervisión en campo desde el celular, minutas, personal y roles por área. Reemplazó un flujo de hojas de Excel y carpetas sueltas, y lleva más de 120 versiones publicadas a pedido de las propias áreas.", en: "Web platform for ELKON, an electrical contractor in Boca del Río: presales and proposals, bill of materials, requisitions and purchase orders, budget control with a traffic light, field log and supervision from the phone, meeting minutes, staff and roles per department. It replaced a flow of spreadsheets and loose folders, and has shipped more than 120 versions requested by the departments themselves." },
+    highlights: [
+      { es: "Generador de obra y estimaciones: el supervisor captura el avance del día con fotos y la plataforma arma el Excel de la estimación con el formato de cobranza.", en: "Progress and billing generator: the supervisor logs the day’s progress with photos and the platform builds the billing estimate spreadsheet in the collections format." },
+      { es: "Vigilante de su SharePoint: revisa obra por obra que cada orden de compra, factura y relación de gastos esté donde debe.", en: "A watchdog over their SharePoint: it checks project by project that every purchase order, invoice and expense report is where it belongs." },
+      { es: "Funciona sin señal en obra: lo capturado se guarda y se sube al volver la conexión.", en: "Works without signal on site: captured data is kept and uploaded when the connection returns." },
+      { es: "Permisos por área y módulo, historial con regreso a cualquier versión y avisos a cada área cuando le toca actuar.", en: "Permissions per department and module, history with rollback to any version and notices to each department when it is their turn." },
+    ],
+  },
+  {
+    id: 'oobvy',
+    title: "Oobvy · Ingeniería eléctrica",
+    year: '2026',
+    status: 'LIVE',
+    category: 'producto',
+    org: 'elkon',
+    role: { label: { es: "Todo el proyecto", en: "Whole project" }, detail: { es: "Motor de cálculo con la norma, diagrama unifilar, catálogo, interfaz y guía de capacitación.", en: "Code-based calculation engine, single-line diagram, catalog, interface and training guide." } },
+    tech: ["JavaScript", "SVG", "DXF", "NOM-001-SEDE-2012"],
+    summary: { es: "De la lista de cargas del cliente al cuadro de cargas, el diagrama unifilar y el catálogo de conceptos, calculados con la NOM-001.", en: "From the client’s load list to the load schedule, single-line diagram and bill of quantities, calculated under NOM-001." },
+    description: { es: "Herramienta con la que Ingeniería de ELKON diseña una instalación eléctrica: se capturan los tableros y lo que alimenta cada circuito, y calcula calibre por corriente y por caída de tensión, tubería, protección y tierra, siempre con la opción más económica que cumple la norma. De ahí salen solos el unifilar —en SVG y en DXF para AutoCAD— y el catálogo de conceptos con el que se cotiza y se lleva la obra.", en: "The tool ELKON’s engineering team uses to design an electrical installation: panels and the load on each circuit are captured, and it sizes conductors by current and voltage drop, conduit, protection and grounding, always picking the cheapest option that meets the code. The single-line diagram —SVG and DXF for AutoCAD— and the bill of quantities used for quoting and building come out automatically." },
+    highlights: [
+      { es: "Cada número dice de dónde sale: fórmula, sustitución y artículo o tabla de la norma, para que el perito revise y firme sin rehacer cuentas.", en: "Every number says where it comes from: formula, substitution and the code article or table, so the inspector can review and sign without redoing the math." },
+      { es: "Parte de los criterios de la casa, del tipo de lugar —seco, mojado, azotea, enterrado— y del clima.", en: "It starts from the company’s own criteria, the type of location —dry, wet, rooftop, buried— and the climate." },
+    ],
+  },
+  {
+    id: 'elkon',
+    org: 'elkonio',
+    role: { label: { es: 'Todo el bot', en: 'Whole bot' }, detail: { es: 'Flujos, integración con WhatsApp, modelos de IA, pronóstico y pruebas. El motor de WhatsApp compartido lo mantenemos entre el equipo de ELKON IO.', en: 'Flows, WhatsApp integration, AI models, forecasting and tests. The shared WhatsApp engine is maintained by the ELKON IO team.' } },
+    title: 'ELKON Express · Bot de WhatsApp',
+    year: '2026',
+    status: 'LIVE',
     category: 'ia',
     tech: ['Cloudflare Workers', 'D1', 'WhatsApp Cloud API', 'Workers AI', 'Whisper', 'Claude', 'TypeScript'],
     summary: {
@@ -307,8 +512,8 @@ export const projects: Project[] = [
       en: 'A whole business run from the chat: requests, kitchen tickets, photos, voice notes and owner summaries.',
     },
     description: {
-      es: 'Bot de WhatsApp para pymes —hoteles y restaurantes—: las solicitudes del huésped llegan al área que toca, las comandas a cocina, se leen fotos de comandas y hojas, se transcriben notas de voz, se levantan encuestas y el dueño recibe su resumen. Demo publicada y conectada a un número de prueba.',
-      en: 'WhatsApp bot for small businesses —hotels and restaurants—: guest requests reach the right team, orders reach the kitchen, photos of tickets and sheets get read, voice notes get transcribed, surveys go out and the owner gets a summary. Demo published and connected to a test number.',
+      es: 'Bot de WhatsApp para pymes —hoteles y restaurantes—: las solicitudes del huésped llegan al área que toca, las comandas a cocina, se leen fotos de comandas y hojas, se transcriben notas de voz, se levantan encuestas y el dueño recibe su resumen. En vivo para hoteles, con Claude para entender lo que las reglas no alcanzan, sobre un motor de WhatsApp que comparten los productos de ELKON IO.',
+      en: 'WhatsApp bot for small businesses —hotels and restaurants—: guest requests reach the right team, orders reach the kitchen, photos of tickets and sheets get read, voice notes get transcribed, surveys go out and the owner gets a summary. Live for hotels, with Claude handling what the rules cannot, on top of a WhatsApp engine shared by ELKON IO’s products.',
     },
     highlights: [
       { es: 'Fotos leídas por dos modelos cruzados: solo pasa lo que ambos coinciden, y todo se confirma con botones antes de registrarse.', en: 'Photos read by two cross-checked models: only what both agree on passes, and everything is confirmed with buttons before it is saved.' },
@@ -318,6 +523,9 @@ export const projects: Project[] = [
   },
   {
     id: 'tlaloc',
+    org: 'competencia',
+    orgLabel: 'NASA Space Apps',
+    role: { label: { es: 'Líder · backend · modelo', en: 'Lead · backend · model' }, detail: { es: 'Coordiné al equipo de cinco y construí el backend y el modelo estocástico.', en: 'I led the five-person team and built the backend and the stochastic model.' } },
     title: 'El Ojo de Tláloc · NASA Space Apps 2026',
     year: '2026',
     status: 'LAB',
@@ -340,11 +548,14 @@ export const projects: Project[] = [
   },
   {
     id: 'cotizador',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Frontend, PDF, API en PHP con MySQL y despliegue en el hosting de la empresa.', en: 'Frontend, PDF, PHP + MySQL API and deployment on the company hosting.' } },
     title: 'Cotizador SitiRT',
     year: '2026',
     status: 'LIVE',
     category: 'web',
     tech: ['React', 'TypeScript', 'Vite', 'react-pdf', 'Tailwind', 'PHP', 'MySQL'],
+    image: '/img/vistas/cotizador.jpg',
     summary: {
       es: 'Cotizaciones con PDF listo para enviar e historial que se sincroniza entre equipos.',
       en: 'Quotes with a send-ready PDF and a history that syncs across devices.',
@@ -360,6 +571,8 @@ export const projects: Project[] = [
   },
   {
     id: 'traza',
+    org: 'sitirt',
+    role: { label: { es: 'Todo el prototipo', en: 'Whole prototype' }, detail: { es: 'Prototipo para presentarle a un transportista: mapa, rutas reales, 3D y QA.', en: 'Prototype to pitch to a trucking company: map, real routes, 3D and QA.' } },
     title: 'Traza · Rastreo de flotas',
     year: '2026',
     status: 'LAB',
@@ -380,6 +593,8 @@ export const projects: Project[] = [
   },
   {
     id: 'djing',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Motor de audio, interfaz y empaquetado para web, escritorio y Android.', en: 'Audio engine, interface and packaging for web, desktop and Android.' } },
     title: 'DJing Music',
     year: '2026',
     status: 'LAB',
@@ -401,6 +616,9 @@ export const projects: Project[] = [
   },
   {
     id: 'kura',
+    org: 'competencia',
+    orgLabel: 'InnovaHealth 2026',
+    role: { label: { es: 'Frontend + criterio clínico', en: 'Frontend + clinical scope' }, detail: { es: 'Proyecto de equipo: construí todo el frontend y las reglas clínicas del dominio; el backend lo llevó otro integrante.', en: 'A team project: I built the whole frontend and the clinical domain rules; another member owned the backend.' } },
     title: 'Kura',
     year: '2026',
     status: 'LIVE',
@@ -424,6 +642,8 @@ export const projects: Project[] = [
   },
   {
     id: 'just2know',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Idea, diseño, desarrollo, pagos y operación.', en: 'Idea, design, development, payments and operation.' } },
     title: 'just2know',
     year: '2025',
     status: 'LIVE',
@@ -442,6 +662,8 @@ export const projects: Project[] = [
   },
   {
     id: 'wakos',
+    org: 'independiente',
+    role: { label: { es: 'Stack completo', en: 'Full stack' }, detail: { es: 'Apex, Flows, frontend en React e integración de pagos.', en: 'Apex, Flows, React frontend and payment integration.' } },
     title: 'WakOs Salesforce',
     year: '2025',
     status: 'LIVE',
@@ -460,22 +682,27 @@ export const projects: Project[] = [
   },
   {
     id: 'garcia',
+    org: 'sitirt',
+    role: { label: { es: 'Frontend del mostrador', en: 'Counter frontend' }, detail: { es: 'Proyecto de dos: llevo el mostrador —venta, cobro, corte, catálogo, inventario y reportes—; la plataforma en la nube y la sincronización las lleva el otro integrante.', en: 'A two-person project: I own the counter —sales, checkout, cash closing, catalog, inventory and reports—; the other member owns the cloud platform and sync.' } },
     title: 'POS García',
     year: '2026',
     status: 'WIP',
     category: 'producto',
     tech: ['TypeScript', 'Monorepo', 'Cloudflare', 'Impresión local'],
+    image: '/img/vistas/pos-garcia.jpg',
     summary: {
       es: 'Punto de venta para una pescadería: pesaje, calibres y tickets, pensado para el mostrador.',
       en: 'Point of sale for a fish market: weighing, grades and tickets, made for the counter.',
     },
     description: {
-      es: 'Punto de venta a la medida de un negocio que vende por peso: el calibre sale de una lista cerrada, la tara tiene piso para que nunca dé peso negativo y la impresora se resuelve con un puente local en vez de depender de la nube. Yo llevo el carril de nube del monorepo.',
-      en: 'Point of sale tailored to a business that sells by weight: the grade comes from a closed list, tare has a floor so weight can never go negative, and the printer is solved with a local bridge instead of depending on the cloud. I own the cloud track of the monorepo.',
+      es: 'Punto de venta a la medida de un negocio que vende por peso: el calibre sale de una lista cerrada, la tara tiene piso para que nunca dé peso negativo y la impresora se resuelve con un puente local en vez de depender de la nube. Yo llevo el carril del mostrador: venta, cobro, corte, catálogo, inventario y reportes.',
+      en: 'Point of sale tailored to a business that sells by weight: the grade comes from a closed list, tare has a floor so weight can never go negative, and the printer is solved with a local bridge instead of depending on the cloud. I own the counter track: sales, checkout, cash closing, catalog, inventory and reports.',
     },
   },
   {
     id: 'rudix',
+    org: 'independiente',
+    role: { label: { es: 'Colaboración', en: 'Collaboration' }, detail: { es: 'Colaboro en la app móvil sobre el repositorio del cliente.', en: 'I collaborate on the mobile app in the client’s repository.' } },
     title: 'Rudix Mobility',
     year: '2026',
     status: 'WIP',
@@ -492,22 +719,27 @@ export const projects: Project[] = [
   },
   {
     id: 'apolo',
+    org: 'sitirt',
+    role: { label: { es: 'Backend y frontend', en: 'Backend & frontend' }, detail: { es: 'Desde noviembre llevo los dos carriles: receptores GPS, API, mapas, planeador de viajes y panel.', en: 'Since November I own both tracks: GPS receivers, API, maps, trip planner and panel.' } },
     title: 'Apolo',
     year: '2026',
     status: 'WIP',
     category: 'rastreo',
-    tech: ['GPS', 'GT06', 'Node.js', 'PostgreSQL'],
+    tech: ['Node.js', 'PostgreSQL', 'GT06', 'Teltonika', 'Valhalla', 'Photon', 'WebSockets', 'Stripe'],
+    image: '/img/vistas/apolo.jpg',
     summary: {
       es: 'Rastreo vehicular con protocolo GT06 y simulador propio, sin una sola API de paga.',
       en: 'Vehicle tracking with the GT06 protocol and a custom simulator, without a single paid API.',
     },
     description: {
-      es: 'Plataforma de rastreo vehicular pensada con una restricción dura: cero servicios de paga. Incluye un simulador de dispositivos GT06 para poder desarrollar y probar sin hardware en la mano, y la capa de mapas resuelta con datos libres.',
-      en: 'Vehicle tracking platform designed under a hard constraint: zero paid services. It includes a GT06 device simulator so development and testing can happen without hardware at hand, and a map layer solved with open data.',
+      es: 'Plataforma de rastreo vehicular pensada con una restricción dura: cero servicios de paga. Recibe GPS GT06 y Teltonika, tiene perfil para transportistas —ruteo de camión, zonas restringidas, planeador de viajes con avance, llegada estimada y aviso de desvío—, reportes, enlaces para compartir ubicación y alertas. Incluye simuladores de dispositivos para desarrollar y probar sin hardware en la mano.',
+      en: 'Vehicle tracking platform designed under a hard constraint: zero paid services. It takes GT06 and Teltonika GPS, has a trucking profile —truck routing, restricted zones, a trip planner with progress, ETA and detour alerts—, reports, location sharing links and alerts. It includes device simulators so development and testing can happen without hardware at hand.',
     },
   },
   {
     id: 'quijote',
+    org: 'independiente',
+    role: { label: { es: 'Frontend y arquitectura', en: 'Frontend & architecture' }, detail: { es: 'Del export de diseño al monorepo: estructura, rutas y sistema de estilos.', en: 'From the design export to the monorepo: structure, routes and styling system.' } },
     title: 'Quijote',
     year: '2025',
     status: 'WIP',
@@ -525,6 +757,8 @@ export const projects: Project[] = [
   },
   {
     id: 'genesis',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Diseño, sitio e inscripción con base de datos.', en: 'Design, site and database-backed sign-up.' } },
     title: 'Génesis Calasanz',
     year: '2026',
     status: 'LIVE',
@@ -542,6 +776,8 @@ export const projects: Project[] = [
   },
   {
     id: 'aforo',
+    org: 'independiente',
+    role: { label: { es: 'Diseño y prototipo', en: 'Design & prototype' }, detail: { es: 'Pantallas, flujo y datos de ejemplo para presentar la idea.', en: 'Screens, flow and sample data to pitch the idea.' } },
     title: 'Aforo',
     year: '2026',
     status: 'WIP',
@@ -560,6 +796,8 @@ export const projects: Project[] = [
   },
   {
     id: 'tandem',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Sitio, cotizador y catálogo derivado de un solo archivo de datos.', en: 'Site, quote builder and catalog derived from a single data file.' } },
     title: 'Tándem · Portafolio de servicios',
     year: '2026',
     status: 'LIVE',
@@ -577,6 +815,8 @@ export const projects: Project[] = [
   },
   {
     id: 'l4m',
+    org: 'independiente',
+    role: { label: { es: 'Desarrollo móvil', en: 'Mobile development' }, detail: { es: 'Proyecto freelance: app en React Native con autenticación, perfiles y feed.', en: 'Freelance project: React Native app with authentication, profiles and feed.' } },
     title: 'Looking4More',
     year: '2024',
     status: 'LIVE',
@@ -594,6 +834,8 @@ export const projects: Project[] = [
   },
   {
     id: 'atomoss',
+    org: 'independiente',
+    role: { label: { es: 'Desarrollo móvil', en: 'Mobile development' }, detail: { es: 'Proyecto freelance: app en React Native y Expo, publicada.', en: 'Freelance project: React Native + Expo app, shipped.' } },
     title: 'AtomOss',
     year: '2024',
     status: 'LIVE',
@@ -611,6 +853,8 @@ export const projects: Project[] = [
   },
   {
     id: 'queabierto',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'App móvil y backend de horarios.', en: 'Mobile app and opening-hours backend.' } },
     title: '¿Qué está abierto?',
     year: '2024',
     status: 'WIP',
@@ -629,6 +873,8 @@ export const projects: Project[] = [
   },
   {
     id: 'fartofar',
+    org: 'independiente',
+    role: { label: { es: 'Todo el proyecto', en: 'Whole project' }, detail: { es: 'Mi primer sitio, hecho a mano.', en: 'My first site, handmade.' } },
     title: 'FarToFar',
     year: '2022',
     status: 'LIVE',
