@@ -116,7 +116,7 @@ export const credentials: CredGroup[] = [
       { main: { es: 'Salesforce CRM', en: 'Salesforce CRM' }, sub: { es: '2024 — actual', en: '2024 — current' } },
       {
         main: { es: 'Idiomas', en: 'Languages' },
-        sub: { es: 'Español nativo · Inglés B1', en: 'Native Spanish · English B1' },
+        sub: { es: 'Español nativo · Inglés B2', en: 'Native Spanish · English B2' },
       },
     ],
   },
@@ -202,7 +202,7 @@ export const about: { lead: L; body: L[]; facts: { label: L; value: L }[] } = {
     { label: { es: 'Ubicación', en: 'Location' }, value: { es: 'Veracruz, México', en: 'Veracruz, Mexico' } },
     { label: { es: 'Rol actual', en: 'Current role' }, value: { es: 'Full Stack — Petworld', en: 'Full Stack — Petworld' } },
     { label: { es: 'Formación', en: 'Education' }, value: { es: 'Ing. Sistemas · Maestría en Ciencia de Datos (en curso)', en: 'Systems Eng. · MSc in Data Science (in progress)' } },
-    { label: { es: 'Idiomas', en: 'Languages' }, value: { es: 'Español · Inglés B1', en: 'Spanish · English B1' } },
+    { label: { es: 'Idiomas', en: 'Languages' }, value: { es: 'Español · Inglés B2', en: 'Spanish · English B2' } },
   ],
 }
 
